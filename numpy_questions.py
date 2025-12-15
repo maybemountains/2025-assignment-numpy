@@ -29,7 +29,7 @@ def max_index(X):
     Returns
     -------
     (i, j) : tuple(int)
-        The row and columnd index of the maximum.
+        The row and column index of the maximum.
 
     Raises
     ------
@@ -40,7 +40,21 @@ def max_index(X):
     i = 0
     j = 0
 
-    # TODO
+    if (not isinstance(X, np.ndarray) or X.ndim != 2):
+        raise ValueError("Array must be a 2D array")
+
+    # simple way without np
+    # max = 0
+    # for m in range(len(X)):
+    #     for n in range(len(X[0])):
+    #         if X[m][n] > max:
+    #             max = X[m][n]
+    #             i = m
+    #             j = n
+
+    # way with np proper
+    value = np.argmax(X)
+    i, j = np.unravel_index(value, X.shape)
 
     return i, j
 
@@ -64,4 +78,14 @@ def wallis_product(n_terms):
     """
     # XXX : The n_terms is an int that corresponds to the number of
     # terms in the product. For example 10000.
-    return 0.
+    product = 1.
+    if n_terms == 0:
+        return product * 2
+    else:
+        # list of all of our numbers
+        values = np.arange(1, n_terms + 1, 1, dtype=float)
+        # formula says: 4n² / 4n² - 1 = pi/2, so pi = 2(4n² / 4n²)
+        # np.prod does the product of them all
+        # 4 * values gets us 4n, values² gets us n² so combined we have 4n²
+        product = np.prod((4 * values**2) / ((4 * values**2) - 1))
+        return 2. * product
